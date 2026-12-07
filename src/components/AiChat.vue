@@ -172,8 +172,8 @@ function onKeydown(e: KeyboardEvent) {
 <template>
   <!-- 悬浮按钮 -->
   <button class="ai-chat-fab" :class="{ on: open }" @click="toggle" title="AI 对话助手">
-    <span v-if="!open">💬</span>
-    <span v-else>✕</span>
+    <span class="ico">{{ open ? '✕' : '💬' }}</span>
+    <span class="lb">{{ open ? '收起' : 'AI 助手' }}</span>
   </button>
 
   <!-- 对话面板 -->

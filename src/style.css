@@ -1233,22 +1233,61 @@ footer {
   right: 26px;
   bottom: 26px;
   z-index: 60;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  background: linear-gradient(140deg, #2563eb, #0ea5e9);
-  box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.5), 0 14px 34px -12px rgba(59, 130, 246, 0.95);
-  transition: 0.18s;
+  height: 52px;
+  padding: 0 20px 0 15px;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.4px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  border: none;
+  box-shadow:
+    0 10px 26px -10px rgba(37, 99, 235, 0.55),
+    0 2px 10px rgba(37, 99, 235, 0.18);
+  transition: 0.2s;
+  cursor: pointer;
+}
+.ai-chat-fab::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 31px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.4), rgba(14, 165, 233, 0.4));
+  filter: blur(9px);
+  z-index: -1;
+  animation: fabPulse 2.8s ease-in-out infinite;
+}
+@keyframes fabPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+.ai-chat-fab .ico {
+  font-size: 18px;
+  line-height: 1;
 }
 .ai-chat-fab:hover {
-  transform: translateY(-2px) scale(1.04);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 14px 32px -10px rgba(37, 99, 235, 0.65),
+    0 3px 12px rgba(37, 99, 235, 0.22);
 }
 .ai-chat-fab.on {
-  background: linear-gradient(140deg, #334155, #475569);
-  box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.35);
+  background: linear-gradient(135deg, #475569, #64748b);
+  box-shadow: 0 8px 20px -10px rgba(51, 65, 85, 0.55);
+}
+.ai-chat-fab.on::before {
+  animation: none;
+  opacity: 0.25;
 }
 .ai-chat-panel {
   position: fixed;
@@ -1336,9 +1375,9 @@ footer {
   word-break: break-word;
 }
 .chat-msg.assistant .bubble {
-  background: rgba(12, 20, 34, 0.9);
+  background: #f1f5f9;
   border: 1px solid var(--line);
-  color: #3d4f66;
+  color: var(--txt);
   border-top-left-radius: 4px;
 }
 .chat-msg.user .bubble {
@@ -1353,7 +1392,7 @@ footer {
 .ai-chat-foot {
   padding: 12px 14px;
   border-top: 1px solid var(--line);
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: #f8fafc;
 }
 .ai-chat-foot textarea {
   min-height: 52px;
