@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useSessionStore } from '@/stores/session'
-import { ICAN_SCENE, REVIEW_DIMS, SAMPLE_PROJECT } from '@/data/core'
+import { REVIEW_DIMS, SAMPLE_PROJECT } from '@/data/core'
 
 const router = useRouter()
 const sessionStore = useSessionStore()
@@ -20,7 +20,6 @@ function quickStart() {
   <div class="page">
     <div class="wrap">
       <section class="hero">
-        <div class="eyebrow">应用场景 · {{ ICAN_SCENE }}</div>
         <h2>AI刁钻评委</h2>
         <p class="oneliner">让你的项目先接受一次 AI 压力测试，再去面对真正的评委。</p>
         <p class="sub">
