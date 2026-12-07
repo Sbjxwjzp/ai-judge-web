@@ -6,7 +6,7 @@
    ============================================================ */
 import type { Project, Lexicon, RiskKindMeta, DimMeta } from '@/types/engine'
 
-export const ICAN_SCENE = '2026 iCAN大学生创新创业大赛 AI应用创新挑战赛'
+export const CONTEST_SCENE = '安徽省大学生电子设计竞赛'
 
 export const DISCLAIMER =
   '本系统为模拟评审与压力测试工具，用于参赛团队自查；不代表任何比赛的官方评审或官方评分。'
@@ -36,7 +36,7 @@ export const SAMPLE_PROJECT: Project = {
     '视觉反馈',
     '电子设计竞赛'
   ],
-  scene: ICAN_SCENE,
+  scene: CONTEST_SCENE,
   updated: '示例项目（内置）'
 }
 

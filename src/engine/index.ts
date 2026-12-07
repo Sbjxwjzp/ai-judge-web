@@ -22,7 +22,7 @@ import {
   REVIEW_DIMS,
   RISK_KINDS,
   DIM_META,
-  ICAN_SCENE,
+  CONTEST_SCENE,
   DISCLAIMER,
   SAMPLE_PROJECT
 } from '@/data/core'
@@ -747,7 +747,7 @@ export function buildReport(state: Session): Report {
     material,
     visionAdvice: state.isVision ? VISION_ADVICE.slice() : [],
     conclusion,
-    scene: ICAN_SCENE,
+    scene: CONTEST_SCENE,
     disclaimer: DISCLAIMER
   }
 }
@@ -801,7 +801,7 @@ export const engineApi = {
   DIM_WEIGHTS,
   DIM_META,
   RISK_KINDS,
-  ICAN_SCENE,
+  CONTEST_SCENE,
   DISCLAIMER,
   SAMPLE_PROJECT
 }
