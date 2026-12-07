@@ -134,9 +134,10 @@ button {
   place-items: center;
   background: linear-gradient(150deg, #1d4ed8, #0ea5e9);
   color: #fff;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 15px;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
   box-shadow:
     0 0 0 1px rgba(88, 166, 255, 0.45),
     0 8px 22px -10px rgba(59, 130, 246, 0.9);

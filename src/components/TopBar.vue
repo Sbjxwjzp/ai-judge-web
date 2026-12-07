@@ -32,7 +32,7 @@ const chipText = computed(() => {
   <header class="topbar">
     <div class="wrap">
       <div class="brand" @click="go('home')">
-        <div class="logo">AJ</div>
+        <div class="logo">刁</div>
         <div>
           <h1>AI刁钻评委</h1>
           <small>AI PICKY JUDGE · 压力测试智能体</small>
