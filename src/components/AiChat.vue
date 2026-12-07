@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useSessionStore } from '@/stores/session'
 import { chatAgentReply, type ChatMsg } from '@/services/chatAgent'
 
@@ -124,6 +124,13 @@ function toggle() {
   }
   scrollBottom()
 }
+
+/** 监听全局事件：首页「问问 AI 助手」按钮/提示文字触发时打开面板 */
+function openChat() {
+  if (!open.value) toggle()
+}
+onMounted(() => window.addEventListener('aij:open-chat', openChat))
+onBeforeUnmount(() => window.removeEventListener('aij:open-chat', openChat))
 
 async function send() {
   const text = input.value.trim()

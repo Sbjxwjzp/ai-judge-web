@@ -14,6 +14,11 @@ function quickStart() {
   sessionStore.start(SAMPLE_PROJECT)
   router.push('/review')
 }
+
+/** 打开右下角 AI 对话面板（跨组件事件） */
+function openAiChat() {
+  window.dispatchEvent(new CustomEvent('aij:open-chat'))
+}
 </script>
 
 <template>
@@ -32,6 +37,7 @@ function quickStart() {
           </button>
           <button class="btn ghost" @click="go('input')">输入我的项目</button>
           <button class="btn gray" @click="go('library')">项目库</button>
+          <button class="btn ai" @click="openAiChat">💬 问问 AI 助手</button>
         </div>
         <p class="dim" style="margin-top: 14px; font-size: 13px">
           不需要提前阅读资料：点"快速体验"就能在 1～3 分钟内看到一次完整的 AI 质询与追问。
@@ -65,6 +71,11 @@ function quickStart() {
           </p>
         </div>
       </div>
+
+      <p class="ai-hint">
+        有任何问题？点右下角 <b>「AI 助手」</b> 直接问，它会结合赛题知识库回答
+        <button class="link-btn" @click="openAiChat">立即打开 →</button>
+      </p>
 
       <div class="grid-2" style="margin-top: 16px">
         <div class="card">
