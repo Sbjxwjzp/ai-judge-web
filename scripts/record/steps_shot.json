@@ -1,0 +1,9 @@
+[
+  { "action": "goto", "url": "http://localhost:5173/home" },
+  { "action": "waitFor", "expr": "document.body.innerText.includes('快速体验')", "timeout": 25000 },
+  { "action": "wait", "ms": 1500 },
+  { "action": "click", "text": "快速体验" },
+  { "action": "waitFor", "expr": "document.body.innerText.includes('CURRENT QUESTION')", "timeout": 20000 },
+  { "action": "wait", "ms": 4000 },
+  { "action": "log", "msg": "质询页就绪" }
+]

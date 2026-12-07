@@ -146,6 +146,9 @@ for (let i = 0; i < steps.length; i++) {
       case 'scrollTop':
         await client.eval(`window.scrollTo({ top: 0, behavior: 'smooth' })`)
         break
+      case 'shot':
+        await client.send('Page.captureScreenshot', { format: 'png' })
+        break
       case 'goto':
         await client.send('Page.navigate', { url: s.url })
         break
