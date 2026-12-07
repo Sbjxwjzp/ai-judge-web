@@ -1,0 +1,7 @@
+name = "aij-api"
+main = "worker/api-proxy.js"
+compatibility_date = "2026-01-01"
+
+# Key 通过 secret 注入（wrangler secret put DEEPSEEK_API_KEY），不写在配置里
+[vars]
+UPSTREAM_BASE = "https://api.deepseek.com/v1"

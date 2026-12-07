@@ -20,6 +20,8 @@ export interface LLMConfig {
   baseUrl: string
   model: string
   enabled: boolean
+  /** true = 走服务端代理（Key 在服务端，前端不持有） */
+  proxy?: boolean
 }
 
 /** 应用内配置（localStorage 键名，设置页写入） */
@@ -35,11 +37,16 @@ const ENV_DEFAULT_BASE = 'https://api.deepseek.com/v1'
 const ENV_DEFAULT_MODEL = 'deepseek-chat'
 
 function readEnvConfig(): LLMConfig {
+  const proxy = ((import.meta.env.VITE_LLM_PROXY as string) || '').trim()
+  const model = (import.meta.env.VITE_LLM_MODEL as string) || ENV_DEFAULT_MODEL
+  /* 代理模式：Key 保存在服务端（Cloudflare Worker secret），前端不持有任何密钥 */
+  if (proxy) {
+    return { apiKey: '', baseUrl: proxy.replace(/\/+$/, ''), model, enabled: true, proxy: true }
+  }
   const apiKey = (import.meta.env.VITE_LLM_API_KEY as string) || ''
   const baseUrl = (
     (import.meta.env.VITE_LLM_BASE_URL as string) || ENV_DEFAULT_BASE
   ).replace(/\/+$/, '')
-  const model = (import.meta.env.VITE_LLM_MODEL as string) || ENV_DEFAULT_MODEL
   /* 占位符（含中文/非 ASCII）视为未配置，避免误发请求 */
   const looksReal = apiKey.length > 0 && !/[^\x00-\x7F]/.test(apiKey)
   const enabled = looksReal && (import.meta.env.VITE_LLM_ENABLED as string) !== 'false'
@@ -127,11 +134,11 @@ async function request(messages: ChatMessage[], opts: RequestOptions): Promise<R
 
   let resp: Response
   try {
-    resp = await fetch(cfg.baseUrl + '/chat/completions', {
+    resp = await fetch(cfg.proxy ? cfg.baseUrl : cfg.baseUrl + '/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + cfg.apiKey
+        ...(cfg.proxy ? {} : { Authorization: 'Bearer ' + cfg.apiKey })
       },
       body: JSON.stringify(body),
       signal: ctrl.signal
@@ -142,11 +149,11 @@ async function request(messages: ChatMessage[], opts: RequestOptions): Promise<R
     }
     /* 网络错误自动重试一次 */
     try {
-      resp = await fetch(cfg.baseUrl + '/chat/completions', {
+      resp = await fetch(cfg.proxy ? cfg.baseUrl : cfg.baseUrl + '/chat/completions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + cfg.apiKey
+          ...(cfg.proxy ? {} : { Authorization: 'Bearer ' + cfg.apiKey })
         },
         body: JSON.stringify(body),
         signal: ctrl.signal
