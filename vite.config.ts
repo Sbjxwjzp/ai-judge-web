@@ -4,6 +4,8 @@ import { fileURLToPath, URL } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
+  /* GitHub Pages 部署在 /ai-judge-web/ 子路径下：构建时用 GHPAGES=1 切换 base */
+  base: process.env.GHPAGES ? '/ai-judge-web/' : '/',
   plugins: [vue()],
   resolve: {
     alias: {
