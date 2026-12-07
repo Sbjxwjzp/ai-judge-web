@@ -17,7 +17,7 @@ onMounted(() => {
   <RouterView />
   <AiChat />
   <footer>
-    AI刁钻评委 · 面向大学生创新创业项目的 AI 智能评审与压力测试智能体 ·
+    AI刁钻评委 · 面向项目答辩场景的 AI 智能评审与压力测试智能体 ·
     模拟评审工具，不代表任何比赛的官方评审或官方评分
   </footer>
   <div v-if="sessionStore.toast" class="toast show">{{ sessionStore.toast }}</div>

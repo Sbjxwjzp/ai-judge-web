@@ -73,7 +73,7 @@ function quickStart() {
             项目背景 · 创新性 · 技术实现 · AI 能力 · 数据与验证 · 异常情况 · 实用价值 · 商业化
           </p>
           <div class="hr"></div>
-          <div class="sec-title">模拟评审维度（与 iCAN AI 应用创新挑战赛评审维度对应）</div>
+          <div class="sec-title">模拟评审维度（对应主流创新创业赛事评审标准）</div>
           <div class="btn-row">
             <span v-for="d in REVIEW_DIMS" :key="d" class="tag blue">{{ d }}</span>
           </div>
